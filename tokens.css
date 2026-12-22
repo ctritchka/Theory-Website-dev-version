@@ -468,7 +468,7 @@ main:has(#stage-content.is-practice) {
 }
 
 #stage-content.is-practice .measure-tile.is-active {
-  grid-template-rows: minmax(0, auto) auto auto auto !important;
+  grid-template-rows: var(--practice-score-height) !important;
   align-content: start !important;
 }
 

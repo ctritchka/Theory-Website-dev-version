@@ -1263,7 +1263,7 @@ function renderMeasures() {
     popupPanel = document.createElement("div");
     popupPanel.className = "chord-popup-panel";
     popupPanel.hidden = true;
-    current.append(popupPanel);
+    hintControls.append(popupPanel);
     current.querySelectorAll("[data-answer]").forEach((button) => {
       button.addEventListener("click", () => checkAnswer(button.dataset.answer, event, stageContent));
     });
@@ -1271,15 +1271,6 @@ function renderMeasures() {
 
   stageContent.replaceChildren(controls, current, sequence);
   if (isInteractive(event)) {
-    const activeTile = sequence.querySelector(".measure-tile.is-active");
-    const prompt = current.querySelector(".question-prompt");
-    const choices = current.querySelector(".choice-grid");
-    const hintControls = current.querySelector(".hint-controls");
-    const feedbackRow = current.querySelector(".feedback-row");
-    if (activeTile) {
-      hintControls.append(popupPanel);
-      activeTile.append(prompt, choices, hintControls, feedbackRow);
-    }
     restoreMeasureFeedback(current, event);
   }
   updateHintControl(stageContent.querySelector(".hint-button"));

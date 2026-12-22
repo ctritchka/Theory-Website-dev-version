@@ -3105,8 +3105,8 @@ main:has(#stage-content.is-practice) .sub-header .work-details p {
 }
 
 #stage-content.is-practice {
-  grid-template-rows: auto auto auto;
-  gap: var(--space-3) 0;
+  grid-template-rows: auto max-content auto;
+  gap: var(--practice-space-xs) 0;
   padding-top: calc(var(--space-8) + var(--space-8) + var(--space-4));
   margin: 0;
 }
@@ -3467,6 +3467,164 @@ main:has(#stage-content.is-practice) .sub-header .work-details p {
 @media (min-width: 701px) {
   #stage-content.is-practice .score-sequence {
     padding-left: 18vw;
+  }
+
+}
+
+#stage-content.is-practice > .current-measure {
+  grid-row: 3;
+  grid-column: 1;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10rem;
+  grid-template-rows: auto 72px auto;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) 0;
+  background: var(--bg);
+}
+
+#stage-content.is-practice > .current-measure .question-prompt {
+  grid-row: 1;
+  grid-column: 1;
+  margin: 0;
+  text-align: center;
+}
+
+#stage-content.is-practice > .current-measure .choice-grid {
+  grid-row: 2;
+  grid-column: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+}
+
+#stage-content.is-practice > .current-measure .choice-button {
+  display: grid;
+  flex: 0 0 72px;
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  min-height: 72px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-2);
+  background: var(--bg);
+}
+
+#stage-content.is-practice > .current-measure .choice-button .choice-art,
+#stage-content.is-practice > .current-measure .choice-button .choice-function,
+#stage-content.is-practice > .current-measure .choice-button .key-hint {
+  display: none;
+}
+
+#stage-content.is-practice > .current-measure .choice-numeral {
+  grid-column: 1;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+#stage-content.is-practice > .current-measure .choice-button.is-wrong {
+  grid-template-rows: 1fr;
+  border: 2px solid var(--wrong);
+  background: var(--bg-bar);
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+#stage-content.is-practice > .current-measure .choice-button.is-wrong .wrong-choice-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#stage-content.is-practice > .current-measure .choice-button.is-wrong::after {
+  top: var(--space-1);
+  right: var(--space-1);
+  width: var(--space-4);
+  height: var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--wrong);
+  content: "×";
+  font-size: var(--text-md);
+}
+
+#stage-content.is-practice > .current-measure .feedback-row {
+  grid-row: 3;
+  grid-column: 1;
+  width: 100%;
+  height: auto;
+  min-height: 56px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+#stage-content.is-practice > .current-measure .hint-controls {
+  grid-row: 1 / 4;
+  grid-column: 2;
+  position: static;
+  display: grid;
+  align-content: start;
+  width: 10rem;
+  min-height: 0;
+  margin: 0;
+  padding: 6px;
+}
+
+#stage-content.is-practice > .current-measure .chord-popup-panel {
+  position: static;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: var(--space-2);
+}
+
+#stage-content.is-practice > .current-measure .hint-popup-frame {
+  height: 4.5rem;
+}
+
+@media (max-width: 700px) {
+  #stage-content.is-practice > .current-measure {
+    grid-template-columns: minmax(0, 1fr) 72px;
+    grid-template-rows: auto 64px auto;
+    gap: var(--space-1);
+    padding: var(--space-1) 0;
+  }
+
+  #stage-content.is-practice > .current-measure .choice-grid {
+    gap: var(--space-1);
+  }
+
+  #stage-content.is-practice > .current-measure .choice-button {
+    flex-basis: 64px;
+    width: 64px;
+    min-width: 64px;
+    height: 64px;
+    min-height: 64px;
+  }
+
+  #stage-content.is-practice > .current-measure .hint-controls {
+    grid-row: 1 / 4;
+    grid-column: 2;
+    width: 72px;
+  }
+
+  #stage-content.is-practice > .current-measure .chord-popup-panel {
+    padding: var(--space-1);
+  }
+
+  #stage-content.is-practice > .current-measure .hint-popup-frame {
+    height: 3.5rem;
   }
 }
 
