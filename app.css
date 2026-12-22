@@ -3090,22 +3090,27 @@ main:has(#stage-content.is-practice) .sub-header #phase-progress::before {
 }
 
 main:has(#stage-content.is-practice) .sub-header .work-details {
-  position: absolute;
-  top: calc(100% + var(--space-8));
-  right: var(--space-4);
-  left: var(--space-4);
+  position: static;
+  display: flex !important;
+  align-items: center;
+  width: 100%;
+  margin-top: var(--space-2);
   text-align: center;
+}
+
+main:has(#stage-content.is-practice) .sub-header .work-details::before {
+  flex: 1;
+  content: "";
 }
 
 main:has(#stage-content.is-practice) .sub-header .work-details h1 {
   position: static !important;
+  flex: 0 0 auto;
   top: auto !important;
   left: auto !important;
   width: auto !important;
-  max-width: 70vw;
+  max-width: none;
   margin: 0;
-  margin-right: auto;
-  margin-left: auto;
   transform: none !important;
   overflow-wrap: anywhere;
   font-family: var(--font-display);
@@ -3114,12 +3119,14 @@ main:has(#stage-content.is-practice) .sub-header .work-details h1 {
 
 main:has(#stage-content.is-practice) .sub-header .work-details p {
   position: static !important;
+  flex: 1;
   top: auto !important;
   right: auto !important;
-  width: 100%;
+  width: auto;
   margin: var(--space-1) 0 0;
   font-size: var(--text-sm);
-  text-align: center;
+  text-align: right;
+  white-space: nowrap;
   transform: none;
 }
 
