@@ -10,7 +10,7 @@ const wordmarkHome = document.querySelector("#wordmark-home");
 const MAX_WRONG_BEFORE_REVEAL = 3;
 const HINT_LEVELS = 2;
 const CHORD_MAX_MS = 3200;
-const ADVANCE_PAUSE_MS = 250;
+const ADVANCE_PAUSE_MS = 120;
 const SESSION_STATE_KEY = "harmony-practice-progress";
 const participantId = new URLSearchParams(window.location.search).get("p") || "anon";
 
@@ -166,9 +166,30 @@ function handleAudioPlaybackError(error, retryPlayback) {
     pendingAudioRetry = retryPlayback;
     localize(status, "audio.enable");
     status.classList.toggle("audio-unavailable-notice", audioUnavailable);
+    showTapToPlayOverlay(retryPlayback);
   } else {
     setAudioUnavailable();
   }
+}
+
+function showTapToPlayOverlay(retryPlayback) {
+  const container = stageContent.querySelector(".full-score-container");
+  if (!container) return;
+  let overlay = container.querySelector(".tap-to-play-overlay");
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.className = "tap-to-play-overlay";
+    const button = makeButton("audio.tapToPlay", () => {
+      pendingAudioRetry = undefined;
+      retryPlayback();
+    }, "tap-to-play-button");
+    overlay.append(button);
+    container.append(overlay);
+  }
+}
+
+function clearTapToPlayOverlay() {
+  stageContent.querySelector(".tap-to-play-overlay")?.remove();
 }
 
 function unlockAudioOnGesture() {
@@ -269,6 +290,7 @@ function playAudio(path, label, onEnded, startAt = 0, playbackRate = 1, onTimeUp
   const attemptPlayback = () => {
     audio.play().then(() => {
       if (pendingAudioRetry === attemptPlayback) pendingAudioRetry = undefined;
+      clearTapToPlayOverlay();
       clearAudioUnavailable();
     }).catch((error) => handleAudioPlaybackError(error, attemptPlayback));
   };
@@ -519,7 +541,7 @@ function renderProgress() {
   homeButton.hidden = stage === "home";
   homeButton.classList.add("quiet-button");
   phaseProgress.replaceChildren();
-  phaseProgress.hidden = !atPiece;
+  phaseProgress.hidden = true;
   if (atPiece) {
     const currentStep = stage === "piece-preview" ? 0 : stage === "measures" ? 1 : 2;
     const steps = document.createElement("ol");
@@ -715,6 +737,12 @@ function renderChordIntroduction() {
   const label = document.createElement("p");
   label.className = "intro-chord-label";
   label.textContent = chord.label;
+  if (chord.introSeventh) {
+    const seventh = document.createElement("span");
+    seventh.className = "intro-seventh";
+    seventh.textContent = chord.introSeventh;
+    label.append(seventh);
+  }
   const reveal = document.createElement("div");
   reveal.className = "intro-reveal";
   reveal.append(visual, label);
@@ -730,8 +758,7 @@ function renderChordIntroduction() {
       renderChordIntroduction();
       return;
     }
-    resetPiece();
-    setStage("piece-preview");
+    beginListenWithAutoplay();
   }, "intro-next primary-action");
   next.hidden = !introRevealed;
   intro.append(words, layout, next);
@@ -829,11 +856,14 @@ function renderPiecePreview() {
   localize(note, audioUnavailable ? "listen.noteUnavailable" : "listen.note");
   listeningMode.append(heading, note);
   const score = image(piece.fullScore, "score.fullAlt", "score full-score", { piece: piece.title });
+  const scoreContainer = document.createElement("div");
+  scoreContainer.className = "full-score-container";
+  scoreContainer.append(score);
   const controls = document.createElement("div");
   controls.className = "piece-controls listening-controls";
   controls.append(renderListenPlayer(piece), renderSpeedControl(), renderVolumeControl());
   const continueButton = makeButton("listen.continue", beginMeasures, "primary-action continue-practice");
-  stageContent.replaceChildren(listeningMode, controls, score);
+  stageContent.replaceChildren(listeningMode, controls, scoreContainer);
   stageContent.append(continueButton);
 }
 
@@ -904,7 +934,10 @@ function toggleListenPlayback() {
     if (activeAudio && activeAudio !== audio) activeAudio.pause();
     activeAudio = audio;
     const attemptPlayback = () => audio.play()
-      .then(clearAudioUnavailable)
+      .then(() => {
+        clearTapToPlayOverlay();
+        clearAudioUnavailable();
+      })
       .catch((error) => handleAudioPlaybackError(error, attemptPlayback));
     attemptPlayback();
   }
@@ -924,7 +957,7 @@ function updateListenPlayer(button, progress, time) {
     : playing ? "audio.pauseExcerpt" : audio?.ended ? "audio.replayExcerpt" : "audio.playExcerpt";
   button.disabled = audioUnavailable;
   localize(button, labelKey, {}, "aria");
-  button.querySelector(".playback-icon").textContent = audioUnavailable ? "" : playing ? "Ⅱ" : "▶";
+  button.querySelector(".playback-icon").textContent = audioUnavailable ? "" : playing ? "⏸" : "▶";
   localize(button.querySelector(".listen-play-label"), labelKey);
   time.textContent = `${formatPlaybackTime(position)} / ${duration ? formatPlaybackTime(duration) : "--:--"}`;
 }
@@ -1029,10 +1062,22 @@ function beginMeasures() {
     listenAudio.pause();
     listenAudio = undefined;
   }
+
   listenPosition = 0;
   resetPiece();
   setStage("measures");
   playCurrentMeasure();
+}
+
+function beginListenWithAutoplay() {
+  const piece = currentPiece();
+  resetPiece();
+  const audio = playAudio(piece.fullAudio, `${piece.title} full piece`);
+  if (audio) {
+    listenAudio = audio;
+    bindListenAudio(audio);
+  }
+  setStage("piece-preview");
 }
 
 function replayCurrentMeasure() {
@@ -1230,7 +1275,10 @@ function renderMeasures() {
     const prompt = current.querySelector(".question-prompt");
     const choices = current.querySelector(".choice-grid");
     const hintControls = current.querySelector(".hint-controls");
-    if (activeTile) activeTile.append(prompt, choices, hintControls, popupPanel);
+    if (activeTile) {
+      hintControls.append(popupPanel);
+      activeTile.append(prompt, choices, hintControls);
+    }
     restoreMeasureFeedback(current, event);
   }
   updateHintControl(stageContent.querySelector(".hint-button"));
@@ -1427,7 +1475,8 @@ function checkAnswer(selected, event, container) {
     renderScoreSequenceForCurrent();
     stopActiveAudio();
     window.clearTimeout(answerAdvanceTimer);
-    scheduleChordAnswerAdvance();
+    const answerAudio = playAudio(CHORDS[event.chord].audio, `${CHORDS[event.chord].label} chord`);
+    scheduleChordAnswerAdvance(answerAudio);
     return;
   }
 
@@ -1637,10 +1686,7 @@ function centerActiveMeasure(sequence) {
     activeTile.style.width = `${activeTile.getBoundingClientRect().width}px`;
     sequence.dataset.centeredMeasure = measureId;
     const centeredLeft = activeTile.offsetLeft - (sequence.clientWidth - activeTile.clientWidth) / 2;
-    sequence.scrollTo({
-      left: Math.max(0, Math.min(centeredLeft, sequence.scrollWidth - sequence.clientWidth)),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
-    });
+    sequence.scrollLeft = Math.max(0, Math.min(centeredLeft, sequence.scrollWidth - sequence.clientWidth));
   };
   center();
 }
@@ -1885,7 +1931,7 @@ function render() {
 }
 
 homeButton.addEventListener("click", returnToHome);
-wordmarkHome.addEventListener("click", returnToHome);
+wordmarkHome?.addEventListener("click", returnToHome);
 document.querySelector("#language-switcher").addEventListener("click", (event) => {
   const button = event.target instanceof Element ? event.target.closest("button[data-lang]") : null;
   if (!button || button.dataset.lang === getLanguage()) return;

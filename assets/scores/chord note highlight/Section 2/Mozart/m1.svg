@@ -1,7 +1,6 @@
 <svg width="279" height="200" viewBox="0 0 279 200" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_37_22392)">
 <mask id="path-1-outside-1_37_22392" maskUnits="userSpaceOnUse" x="0" y="0" width="279" height="200" fill="black">
-<rect fill="white" width="279" height="200"/>
 <path d="M12 0H267V200H12V0Z"/>
 </mask>
 <path d="M12 0H267V200H12V0Z" fill="white"/>

@@ -1597,6 +1597,12 @@ label {
   font-weight: var(--weight-strong);
 }
 
+.intro-seventh {
+  margin-left: 0.08em;
+  font-size: 0.55em;
+  vertical-align: super;
+}
+
 .chord-intro.is-revealed .intro-shape-button {
   transform: translateX(-7%);
 }
@@ -2833,8 +2839,10 @@ h6 {
   align-items: center;
   gap: var(--space-3);
   width: 100vw;
+  max-width: none;
   min-height: 64px;
   margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   padding: var(--space-2) max(var(--container-gutter), calc((100vw - var(--container-width)) / 2 + var(--container-gutter)));
   background: var(--bg-bar);
 }
@@ -2933,7 +2941,6 @@ body::after {
   height: 80px;
   background: var(--gradient-brand);
   content: "";
-  mask-image: linear-gradient(90deg, transparent, var(--ink));
   pointer-events: none;
 }
 
@@ -3229,18 +3236,18 @@ main:has(#stage-content.is-practice) .sub-header .work-details p {
   grid-row: 1;
   grid-column: 1 / -1;
   width: 100%;
-  height: clamp(13rem, 32vh, 20rem);
+  height: var(--practice-score-height) !important;
   min-height: 0;
   margin: 0;
-  overflow: hidden;
+  overflow: hidden !important;
 }
 
 #stage-content.is-practice .tile-score > img.score {
   display: block;
   width: 100%;
   max-width: 100%;
-  height: 100%;
-  max-height: 100%;
+  height: var(--practice-score-height) !important;
+  max-height: var(--practice-score-height) !important;
   margin: 0;
   object-fit: contain;
 }
@@ -3345,12 +3352,13 @@ main:has(#stage-content.is-practice) .sub-header .work-details p {
   grid-column: 2;
   display: grid;
   align-content: start;
-  justify-items: end;
+  justify-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   width: 100%;
   min-height: 0;
   margin: var(--space-2) 0 0;
-  padding: 0;
+  padding: 6px;
 }
 
 #stage-content.is-practice .measure-tile.is-active .hint-button {
@@ -3409,11 +3417,20 @@ main:has(#stage-content.is-practice) .sub-header .work-details p {
   white-space: normal;
 }
 
+#stage-content.is-practice .measure-tile.is-active .hint-controls .hint-button {
+  grid-column: 1;
+  justify-self: end;
+}
+
+#stage-content.is-practice .measure-tile.is-active .hint-controls .hint-message {
+  grid-column: 1;
+}
+
 #stage-content.is-practice .measure-tile.is-active .chord-popup-panel {
-  grid-row: 4;
-  grid-column: 2;
+  grid-row: auto;
+  grid-column: 1 / -1;
   width: 100%;
-  margin: 0;
+  margin: 6px 0 0;
   padding: var(--space-2);
   border: 1px solid var(--line);
   background: var(--bg);
@@ -3441,10 +3458,42 @@ main:has(#stage-content.is-practice) .sub-header .work-details p {
 #stage-content.is-practice .answer-feedback,
 #stage-content.is-practice .reveal-feedback {
   margin: 0;
-  padding: 0;
+  padding: 6px 12px;
   color: var(--ink);
   font-size: var(--text-xs);
   text-align: center;
+}
+
+#phase-progress {
+  display: none !important;
+}
+
+main:has(#stage-content.is-practice) .sub-header #progress::after,
+main:has(#stage-content.is-practice) .sub-header #phase-progress::before {
+  content: none !important;
+}
+
+.full-score-container {
+  position: relative;
+  width: 100%;
+}
+
+.tap-to-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+
+.tap-to-play-button {
+  min-width: 8rem;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
 }
 
 #stage-content.is-practice .feedback-actions {

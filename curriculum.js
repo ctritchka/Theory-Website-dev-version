@@ -3,7 +3,7 @@ const CHORDS = {
   ii: { label: "ii", function: "Supertonic", note: "D", audio: "audio/chords/d chord.mp3", popup: "scores/chord popup/ii.svg", shape: "Supertonic.svg", group: "Subdominant" },
   iii: { label: "iii", function: "Mediant", note: "E", audio: "audio/chords/e chord.mp3", popup: "scores/chord popup/iii.svg", shape: "Mediant.svg", group: "Tonic" },
   IV: { label: "IV", function: "Subdominant", note: "F", audio: "audio/chords/F chord.mp3", popup: "scores/chord popup/IV.svg", shape: "Subdominant.svg", group: "Subdominant" },
-  V: { label: "V", function: "Dominant", note: "G", audio: "audio/chords/G chord.mp3", popup: "scores/chord popup/V.svg", shape: "Dominant.svg", group: "Dominant" },
+  V: { label: "V", introSeventh: "(7)", function: "Dominant", note: "G", audio: "audio/chords/G chord.mp3", popup: "scores/chord popup/V.svg", shape: "Dominant.svg", group: "Dominant" },
   vi: { label: "vi", function: "Submediant", note: "A", audio: "audio/chords/a chord.mp3", popup: "scores/chord popup/vi.svg", shape: "Submediant.svg", group: "Tonic" },
   "vii°": { label: "vii°", function: "Subtonic", note: "B", audio: "audio/chords/b dim chord.mp3", popup: "scores/chord popup/vii.svg", shape: "Subtonic.svg", group: "Dominant" }
 };
@@ -14,22 +14,6 @@ const SECTIONS = [
     numerals: ["I", "V", "IV"],
     newChords: ["I", "V", "IV"],
     pieces: [
-      {
-        title: "Clementi",
-        workTitle: "Sonatina Op. 36 No. 1",
-        composer: "Muzio Clementi",
-        choices: ["I", "V", "IV"],
-        interactiveChords: ["I", "V", "IV"],
-        fullScore: "scores/full score/Clementi.svg",
-        fullAudio: "audio/measures/Section 1/Clementi/Full exerpt.mp3",
-        events: [
-          { chord: "I", measure: "m1-2", audio: "measures 1 and 2.mp3" },
-          { chord: "IV", measure: "m3", audio: "measure 3.mp3" },
-          { chord: "V", measure: "m4", audio: "measure 4.mp3" }
-        ],
-        audioFolder: "audio/measures/Section 1/Clementi/",
-        scoreFolder: "scores/measures/Section 1/Clementi/"
-      },
       {
         title: "Mozart",
         workTitle: "Sonata No. 16",
@@ -49,6 +33,22 @@ const SECTIONS = [
           { chord: "V", measure: "m4.1", audio: "m4.1.mp3" },
           { chord: "I", measure: "m4.2", audio: "m4.2.mp3" }
         ]
+      },
+      {
+        title: "Clementi",
+        workTitle: "Sonatina Op. 36 No. 1",
+        composer: "Muzio Clementi",
+        choices: ["I", "V", "IV"],
+        interactiveChords: ["I", "V", "IV"],
+        fullScore: "scores/full score/Clementi.svg",
+        fullAudio: "audio/measures/Section 1/Clementi/Full exerpt.mp3",
+        events: [
+          { chord: "I", measure: "m1-2", audio: "measures 1 and 2.mp3" },
+          { chord: "IV", measure: "m3", audio: "measure 3.mp3" },
+          { chord: "V", measure: "m4", audio: "measure 4.mp3" }
+        ],
+        audioFolder: "audio/measures/Section 1/Clementi/",
+        scoreFolder: "scores/measures/Section 1/Clementi/"
       }
     ]
   },
