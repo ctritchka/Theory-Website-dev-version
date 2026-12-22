@@ -21,7 +21,8 @@
   --results-modal-width: 28rem;
   --results-modal-height: 32rem;
   --results-overlay: rgb(25 29 28 / 14%);
-  --practice-score-height: clamp(12rem, 28vh, 18rem);
+  --measure-h: clamp(12rem, 28vh, 18rem);
+  --practice-score-height: var(--measure-h);
 }
 
 .site-header {
@@ -390,8 +391,21 @@ body:has(.listening-mode) .full-score {
 }
 
 #stage-content.is-practice .tile-score > img.score {
-  width: auto !important;
+  width: 100% !important;
   max-width: 100% !important;
+  object-fit: fill !important;
+}
+
+#stage-content.is-practice .measure-tile.is-active .tile-score {
+  width: fit-content !important;
+  max-width: none !important;
+}
+
+#stage-content.is-practice .measure-tile.is-active .tile-score > img.score {
+  width: auto !important;
+  max-width: none !important;
+  height: var(--measure-h) !important;
+  object-fit: contain !important;
 }
 
 #stage-content.is-practice .tile-score,
@@ -436,10 +450,15 @@ body:has(.listening-mode) .full-score {
 }
 
 #stage-content.is-practice .measure-tile.is-active {
-  flex: 0 0 80vw !important;
-  width: 80vw !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
   min-width: 0 !important;
-  max-width: 80vw !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  transform: none !important;
 }
 
 #stage-content.is-practice .measure-tile {
@@ -492,7 +511,8 @@ main:has(#stage-content.is-practice) {
 
 @media (max-width: 700px) {
   :root {
-    --practice-score-height: clamp(8rem, 24vh, 12rem);
+    --measure-h: clamp(8rem, 24vh, 12rem);
+    --practice-score-height: var(--measure-h);
   }
   main {
     height: auto !important;
@@ -558,10 +578,10 @@ main:has(#stage-content.is-practice) {
   }
 
   #stage-content.is-practice .measure-tile.is-active {
-    flex-basis: calc(100vw - 2 * var(--container-gutter)) !important;
-    width: calc(100vw - 2 * var(--container-gutter)) !important;
-    max-width: calc(100vw - 2 * var(--container-gutter)) !important;
-    grid-template-columns: minmax(0, 1fr) 72px !important;
+    flex-basis: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   #stage-content.is-practice .measure-tile {
@@ -656,7 +676,8 @@ main:has(#stage-content.is-practice) {
 
 @media (max-height: 500px) {
   :root {
-    --practice-score-height: clamp(7rem, 22vh, 12rem);
+    --measure-h: clamp(7rem, 22vh, 12rem);
+    --practice-score-height: var(--measure-h);
   }
 
   .site-header {

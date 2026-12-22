@@ -3206,18 +3206,20 @@ main:has(#stage-content.is-practice) .sub-header .work-details p {
 
 #stage-content.is-practice .measure-tile.is-active {
   display: grid;
-  flex: 0 0 60vw;
+  flex: 0 0 auto;
   grid-template-columns: minmax(0, 1fr) 10rem;
   grid-template-rows: auto auto auto auto;
   align-content: start;
   align-items: start;
-  width: 60vw;
-  max-width: 60vw;
-  min-width: 60vw;
+  width: auto;
+  max-width: none;
+  min-width: 0;
   min-height: 0;
   gap: var(--space-2);
+  margin: 0;
   padding: 0;
   border: 0;
+  transform: none;
   background: transparent;
   box-shadow: none;
   opacity: 1;
@@ -3234,7 +3236,7 @@ main:has(#stage-content.is-practice) .sub-header .work-details p {
 
 #stage-content.is-practice .tile-score {
   grid-row: 1;
-  grid-column: 1;
+  grid-column: 1 / -1;
   width: 100%;
   height: var(--practice-score-height) !important;
   min-height: 0;
@@ -3244,12 +3246,12 @@ main:has(#stage-content.is-practice) .sub-header .work-details p {
 
 #stage-content.is-practice .tile-score > img.score {
   display: block;
-  width: auto;
+  width: 100%;
   max-width: 100%;
   height: var(--practice-score-height) !important;
   max-height: var(--practice-score-height) !important;
   margin: 0;
-  object-fit: contain;
+  object-fit: fill;
 }
 
 #stage-content.is-practice .measure-tile.is-done:has(.completion-mark .shape-image[src$="Tonic.svg"]) {
