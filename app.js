@@ -1275,9 +1275,10 @@ function renderMeasures() {
     const prompt = current.querySelector(".question-prompt");
     const choices = current.querySelector(".choice-grid");
     const hintControls = current.querySelector(".hint-controls");
+    const feedbackRow = current.querySelector(".feedback-row");
     if (activeTile) {
       hintControls.append(popupPanel);
-      activeTile.append(prompt, choices, hintControls);
+      activeTile.append(prompt, choices, hintControls, feedbackRow);
     }
     restoreMeasureFeedback(current, event);
   }
@@ -1291,21 +1292,22 @@ function restoreMeasureFeedback(current, event) {
   if (activeHintLevel > 0) {
     const message = hintInstruction(event);
     localize(hintMessage, message.key, message.vars);
+    hintMessage.hidden = activeHintLevel >= 2;
     if (activeHintLevel >= 2) showChordPopup(CHORDS[event.chord], popupPanel);
   }
 
   const wrongChoices = wrongSelections[eventIndex] || [];
   const lastWrongChoice = wrongChoices[wrongChoices.length - 1];
-  const feedback = current.querySelector("#answer-feedback");
-  const hearButton = current.querySelector(".hear-chosen-button");
-  const continueButton = current.querySelector(".reveal-continue");
-  const revealFeedback = current.querySelector(".reveal-feedback");
+  const feedback = stageContent.querySelector("#answer-feedback");
+  const hearButton = stageContent.querySelector(".hear-chosen-button");
+  const continueButton = stageContent.querySelector(".reveal-continue");
+  const revealFeedback = stageContent.querySelector(".reveal-feedback");
 
   if (lastWrongChoice) {
     stageContent.dataset.lastWrongChoice = lastWrongChoice;
     localize(feedback, wrongAnswerFeedbackKey());
     if (CHORDS[lastWrongChoice]?.audio) {
-      hearButton.hidden = false;
+      hearButton.hidden = activeHintLevel >= 2;
       localize(hearButton, "practice.hearChosenAria", {
         chord: CHORDS[lastWrongChoice].label
       }, "aria");
@@ -1365,9 +1367,12 @@ function showHint(hintLevel, source) {
   }
 
   if (activeHintLevel >= 2) {
+    hintMessage.hidden = true;
     showChordPopup(CHORDS[event.chord], stageContent.querySelector(".chord-popup-panel"));
+    stageContent.querySelector(".hear-chosen-button").hidden = true;
     if (!audioUnavailable) playAudio(CHORDS[event.chord].audio, `${CHORDS[event.chord].label} chord`);
   } else {
+    hintMessage.hidden = false;
     const popupPanel = stageContent.querySelector(".chord-popup-panel");
     popupPanel.replaceChildren();
     popupPanel.hidden = true;
@@ -1686,7 +1691,9 @@ function centerActiveMeasure(sequence) {
     activeTile.style.width = `${activeTile.getBoundingClientRect().width}px`;
     sequence.dataset.centeredMeasure = measureId;
     const centeredLeft = activeTile.offsetLeft - (sequence.clientWidth - activeTile.clientWidth) / 2;
-    sequence.scrollLeft = Math.max(0, Math.min(centeredLeft, sequence.scrollWidth - sequence.clientWidth));
+    sequence.scrollLeft = activeTile.dataset.measureIndex === "1"
+      ? 0
+      : Math.max(0, Math.min(centeredLeft, sequence.scrollWidth - sequence.clientWidth));
   };
   center();
 }

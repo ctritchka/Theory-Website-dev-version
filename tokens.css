@@ -21,7 +21,7 @@
   --results-modal-width: 28rem;
   --results-modal-height: 32rem;
   --results-overlay: rgb(25 29 28 / 14%);
-  --practice-score-height: clamp(8rem, 22vh, 15rem);
+  --practice-score-height: clamp(12rem, 28vh, 18rem);
 }
 
 .site-header {
@@ -389,13 +389,18 @@ body:has(.listening-mode) .full-score {
   mix-blend-mode: multiply;
 }
 
+#stage-content.is-practice .tile-score > img.score {
+  width: auto !important;
+  max-width: 100% !important;
+}
+
 #stage-content.is-practice .tile-score,
 .review-sequence .tile-score {
   --tile-score-height: var(--practice-score-height);
   width: 100% !important;
   height: var(--practice-score-height) !important;
   min-height: 0 !important;
-  overflow: visible !important;
+  overflow: hidden !important;
 }
 
 .review-sequence,
@@ -431,18 +436,18 @@ body:has(.listening-mode) .full-score {
 }
 
 #stage-content.is-practice .measure-tile.is-active {
-  flex: 0 0 min(92vw, 60rem) !important;
-  width: min(92vw, 60rem) !important;
+  flex: 0 0 80vw !important;
+  width: 80vw !important;
   min-width: 0 !important;
-  max-width: 92vw !important;
+  max-width: 80vw !important;
 }
 
 #stage-content.is-practice .measure-tile {
-  flex: 0 0 min(92vw, 60rem) !important;
-  width: min(92vw, 60rem) !important;
+  flex: 0 0 80vw !important;
+  width: 80vw !important;
   min-width: 0 !important;
   min-height: 0 !important;
-  max-width: 92vw !important;
+  max-width: 80vw !important;
   height: auto !important;
 }
 
@@ -455,6 +460,7 @@ main:has(#stage-content.is-practice) {
 }
 
 #stage-content.is-practice {
+  grid-template-columns: minmax(0, 1fr) !important;
   flex: 1 1 0 !important;
   min-height: 0 !important;
   overflow-y: auto !important;
