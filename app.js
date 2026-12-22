@@ -1471,8 +1471,7 @@ function checkAnswer(selected, event, container) {
     renderScoreSequenceForCurrent();
     stopActiveAudio();
     window.clearTimeout(answerAdvanceTimer);
-    const answerAudio = playAudio(CHORDS[event.chord].audio, `${CHORDS[event.chord].label} chord`);
-    scheduleChordAnswerAdvance(answerAudio);
+    scheduleChordAnswerAdvance();
     return;
   }
 

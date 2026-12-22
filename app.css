@@ -3571,6 +3571,12 @@ main:has(#stage-content.is-practice) .sub-header .work-details p {
   background: transparent;
 }
 
+#stage-content.is-practice > .current-measure .feedback-row:has(.answer-feedback:empty):not(:has(.reveal-continue:not([hidden]))) {
+  min-height: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 #stage-content.is-practice > .current-measure .hint-controls {
   grid-row: 1 / 4;
   grid-column: 2;
