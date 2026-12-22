@@ -220,15 +220,7 @@ body:has(.listening-mode) .full-score {
 }
 
 #stage-content:has(.continue-practice)::after {
-  position: fixed;
-  z-index: 20;
-  right: 0;
-  bottom: 0;
-  left: 50%;
-  height: var(--listen-footer-height);
-  background: linear-gradient(90deg, transparent, var(--tonic));
-  content: "";
-  pointer-events: none;
+  display: none;
 }
 
 #stage-content:has(.continue-practice) .continue-practice {

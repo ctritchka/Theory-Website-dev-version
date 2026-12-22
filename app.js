@@ -513,7 +513,7 @@ function renderProgress() {
     pieceTitle.textContent = stage === "introduction" ? "" : piece.workTitle;
     delete pieceTitle.dataset.i18n;
   }
-  pieceTitle.hidden = stage === "introduction";
+  pieceTitle.hidden = stage === "introduction" || stage === "home";
   pieceComposer.textContent = stage === "home" || stage === "introduction" ? "" : piece.composer;
   progress.replaceChildren();
   if (stage !== "home") {
@@ -596,17 +596,8 @@ function renderHome() {
         }
       }
     }));
-    if (index === 0) {
-      const marker = document.createElement("span");
-      marker.className = "start-here-marker";
-      localize(marker, "home.startHere");
-      choice.append(marker);
-    }
     choices.append(choice);
   });
-  const guidance = document.createElement("p");
-  guidance.className = "home-guidance";
-  localize(guidance, "home.guidance");
   if (savedProgress) {
     const resume = makeButton("home.resume", () => {
       const snapshot = savedProgress;
@@ -614,7 +605,7 @@ function renderHome() {
       restoreProgress(snapshot);
       render();
     }, "resume-progress");
-    stageContent.replaceChildren(heading, guidance, resume, choices);
+    stageContent.replaceChildren(heading, resume, choices);
     return;
   }
   if (curriculumComplete) {
@@ -630,10 +621,10 @@ function renderHome() {
       resetPiece();
       setStage("introduction");
     }, "primary-action");
-    stageContent.replaceChildren(heading, guidance, message, restart, choices);
+    stageContent.replaceChildren(heading, message, restart, choices);
     return;
   }
-  stageContent.replaceChildren(heading, guidance, choices);
+  stageContent.replaceChildren(heading, choices);
 }
 
 function makeButton(key, onClick, className = "", vars = {}) {
@@ -1753,12 +1744,11 @@ function renderPieceReview() {
     sequence.append(item);
   });
   const controls = renderPieceControls();
-  const continueButton = makeButton("practice.continue", continueAfterReview, "primary-action review-continue");
-  stageContent.replaceChildren(controls, sequence, continueButton);
+  stageContent.replaceChildren(controls, sequence);
   if (completionVisible) stageContent.append(renderCompletionResults());
   if (autoplayReview) {
     autoplayReview = false;
-    playAudio(piece.fullAudio, `${piece.title} with answers`, finishPiece);
+    playAudio(piece.fullAudio, `${piece.title} with answers`, finishPiece, 0, 1, updateReviewScroll);
   }
   saveProgress();
 }

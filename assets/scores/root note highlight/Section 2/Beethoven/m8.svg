@@ -44,7 +44,7 @@
 <feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_37_9514"/>
 </filter>
 <clipPath id="clip0_37_9514">
-<rect width="125" height="200" fill="white"/>
+<rect width="125" height="200"/>
 </clipPath>
 </defs>
 </svg>
