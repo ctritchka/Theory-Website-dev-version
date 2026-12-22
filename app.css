@@ -3466,9 +3466,8 @@ main:has(#stage-content.is-practice) .sub-header .work-details p {
 
 @media (min-width: 701px) {
   #stage-content.is-practice .score-sequence {
-    padding-left: 18vw;
+    padding-left: calc((100% - 80vw) / 2);
   }
-
 }
 
 #stage-content.is-practice > .current-measure {

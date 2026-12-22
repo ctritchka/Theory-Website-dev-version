@@ -33,7 +33,7 @@
   border: 0 !important;
   color: var(--ink) !important;
   background: transparent !important;
-  font-size: 48pt !important;
+  font-size: 28px !important;
   font-weight: 400 !important;
   line-height: 1 !important;
 }
@@ -451,6 +451,16 @@ body:has(.listening-mode) .full-score {
   height: auto !important;
 }
 
+#stage-content.is-practice .measure-tile.is-muted {
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  max-width: none !important;
+}
+
+#stage-content.is-practice .measure-tile.is-muted .tile-score {
+  width: fit-content !important;
+}
+
 main:has(#stage-content.is-practice) {
   height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
   min-height: 0 !important;
@@ -494,7 +504,7 @@ main:has(#stage-content.is-practice) {
   }
 
   .wordmark {
-    font-size: clamp(32pt, 9vw, 48pt) !important;
+    font-size: 28px !important;
   }
 
   .sub-header {
